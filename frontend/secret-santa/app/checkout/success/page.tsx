@@ -33,8 +33,8 @@ function SuccessContent() {
       try {
         const participants = JSON.parse(stored);
 
-        // Call backend FastAPI endpoint /SendMSG
-        const res = await fetch(`${API_URL}/SendMSG`, {
+        // Call Next.js API proxy /api/SendMSG (avoids browser Mixed Content)
+        const res = await fetch("/api/SendMSG", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -1,14 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(request: NextRequest) {
-  const backendBaseUrl = process.env.BACKEND_URL || "http://localhost:8000";
+function getBackendUrl(path: string): URL {
+  let base =
+    process.env.BACKEND_URL ||
+    process.env.API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    "http://ec2-3-145-81-205.us-east-2.compute.amazonaws.com:8000";
 
+  // Sanitize: strip trailing slashes and any trailing /test endpoint
+  base = base.replace(/\/test\/?$/, "").replace(/\/+$/, "");
+  const cleanPath = path.replace(/^\/+/, "");
+  return new URL(`${base}/${cleanPath}`);
+}
+
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const targetUrl = new URL(
-      "SendMSG",
-      backendBaseUrl.endsWith("/") ? backendBaseUrl : `${backendBaseUrl}/`
-    );
+    const targetUrl = getBackendUrl("SendMSG");
 
     const res = await fetch(targetUrl, {
       method: "POST",
@@ -30,4 +38,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
-

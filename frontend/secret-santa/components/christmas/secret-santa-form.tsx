@@ -61,8 +61,8 @@ export function SecretSantaForm() {
       // Save participants to sessionStorage so we can trigger /SendMSG upon return from Stripe
       sessionStorage.setItem("secret_santa_participants", JSON.stringify(payload));
 
-      // Call the FastAPI backend endpoint to create a Stripe checkout session
-      const res = await fetch(`${API_URL}/create-checkout-session`, {
+      // Call the Next.js API proxy to create a Stripe checkout session (avoids browser Mixed Content)
+      const res = await fetch("/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ participants: payload }),
