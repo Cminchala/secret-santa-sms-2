@@ -18,8 +18,8 @@ stripe.api_key = os.getenv('STRIPE_SECRET_KEY')
 origins = [
     "http://localhost:3000",
     "http://ec2-3-145-81-205.us-east-2.compute.amazonaws.com:3000",
-    "http://ec2-3-145-81-205.us-east-2.compute.amazonaws.com"
-
+    "http://ec2-3-145-81-205.us-east-2.compute.amazonaws.com",
+    "https://secret-santa-sms.vercel.app"
 ]
 
 app.add_middleware(
@@ -66,7 +66,10 @@ async def create_checkout_session(request: Request):
         if not participants or len(participants) < 3:
             return Response(content="At least 3 participants are required.", status_code=400)
 
-        origin = request.headers.get("origin") or "http://localhost:3000"
+        origin = request.headers.get("origin")
+        if not origin or origin == "null" or "localhost" in origin:
+            origin = os.getenv("FRONTEND_URL") or "https://secret-santa-sms.vercel.app"
+        origin = origin.rstrip("/")
 
         checkout_session = stripe.checkout.Session.create(
             line_items=[

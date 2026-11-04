@@ -3,9 +3,11 @@ import { Geist, Mountains_of_Christmas } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
-const defaultUrl = process.env.VERCEL_URL
+const defaultUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
+  : "https://secret-santa-sms.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),

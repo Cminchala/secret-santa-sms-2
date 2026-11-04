@@ -10,12 +10,18 @@ export async function POST(request: NextRequest) {
       backendBaseUrl.endsWith("/") ? backendBaseUrl : `${backendBaseUrl}/`
     );
 
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+    const proto = request.headers.get("x-forwarded-proto") || "https";
+    const origin =
+      request.headers.get("origin") ||
+      (host ? `${proto}://${host}` : "https://secret-santa-sms.vercel.app");
+
     const res = await fetch(targetUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         // Forward origin so Stripe can build the success/cancel redirect URLs
-        Origin: request.headers.get("origin") || request.nextUrl.origin,
+        Origin: origin,
       },
       body: JSON.stringify(body),
     });
@@ -32,4 +38,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
-
