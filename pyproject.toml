@@ -6,8 +6,9 @@ dependencies = [
     "fastapi[standard]>=0.143.0",
     "phonenumbers>=9.0.41",
     "pydantic-extra-types>=2.11.1",
+    "requests>=2.31.0",
     "stripe>=16.0.0",
 ]
 
 [tool.fastapi]
-entrypoint = "main:app"
+entrypoint = "backend.main:app"
