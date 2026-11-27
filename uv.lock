@@ -1113,6 +1113,7 @@ dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "phonenumbers" },
     { name = "pydantic-extra-types" },
+    { name = "requests" },
     { name = "stripe" },
 ]
 
@@ -1121,6 +1122,7 @@ requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.143.0" },
     { name = "phonenumbers", specifier = ">=9.0.41" },
     { name = "pydantic-extra-types", specifier = ">=2.11.1" },
+    { name = "requests", specifier = ">=2.31.0" },
     { name = "stripe", specifier = ">=16.0.0" },
 ]
 
